@@ -23,6 +23,3 @@ function getComputerChoice () {
     }
     console.log (computerSelection);
 }
-
-getHumanChoice();
-getComputerChoice();
