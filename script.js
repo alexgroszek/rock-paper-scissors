@@ -54,3 +54,20 @@ function playRound () {
         console.log ("You lose! The score is: " + humanScore + " - " + computerScore);
     }
 }
+// Entire game logic
+function playGame () {
+    playRound ();
+    playRound ();
+    playRound ();
+    playRound ();
+    playRound ();
+    if (humanScore === computerScore) {
+        console.log ("Wow! It's a tie!");
+    } else if (humanScore > computerScore) {
+        console.log ("Congratulations! You won!")
+    } else if (humanScore < computerScore) {
+        console.log ("You lost. Better luck next time!");
+    }
+}
+
+playGame ();
