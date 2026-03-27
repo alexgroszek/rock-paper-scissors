@@ -1,11 +1,14 @@
 //  Input that gets sent to function
  let humanSelection;
  let computerSelection;
+//  Score
+let humanScore = 0;
+let computerScore = 0;
 //  Get user input function
  function getHumanChoice () {
     humanSelection = prompt ("Rock, paper or scissors?");
     humanSelection = humanSelection.charAt(0).toUpperCase() + humanSelection.slice(1);
-    console.log (humanSelection);
+    // console.log (humanSelection);
 }
 // Get computer input function
 function getComputerChoice () {
@@ -21,5 +24,33 @@ function getComputerChoice () {
             computerSelection = "Scissors";
             break;
     }
+    // console.log (computerSelection);
+}
+// Single round logic
+function playRound () {
+    getHumanChoice();
+    console.log (humanSelection);
+    getComputerChoice ();
     console.log (computerSelection);
+    if (humanSelection === computerSelection) {
+        console.log ("It's a tie. The score is: " + humanScore + " - " + computerScore);
+    } else if (humanSelection === "Rock" && computerSelection === "Scissors") {
+        ++humanScore;
+        console.log ("You win! The score is: " + humanScore + " - " + computerScore);
+    } else if (humanSelection === "Rock" && computerSelection === "Paper") {
+        ++computerScore;
+        console.log ("You lose! The score is: " + humanScore + " - " + computerScore);
+    } else if (humanSelection === "Paper" && computerSelection === "Rock") {
+        ++humanScore;
+        console.log ("You win! The score is: " + humanScore + " - " + computerScore);
+    } else if (humanSelection === "Paper" && computerSelection === "Scissors") {
+        ++computerScore;
+        console.log ("You lose! The score is: " + humanScore + " - " + computerScore);
+    } else if (humanSelection === "Sissors" && computerSelection === "Paper") {
+        ++humanScore;
+        console.log ("You win! The score is: " + humanScore + " - " + computerScore);
+    } else if (humanSelection === "Scissors" && computerSelection === "Rock") {
+        ++computerScore;
+        console.log ("You lose! The score is: " + humanScore + " - " + computerScore);
+    }
 }
